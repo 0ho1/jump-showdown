@@ -1,0 +1,122 @@
+local UI = {};
+
+UI["1"] = Instance.new("ScreenGui", game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui"));
+UI["1"]["IgnoreGuiInset"] = true;
+UI["1"]["ScreenInsets"] = Enum.ScreenInsets.DeviceSafeInsets;
+UI["1"]["ZIndexBehavior"] = Enum.ZIndexBehavior.Sibling;
+
+UI["2"] = Instance.new("Frame", UI["1"]);
+UI["2"]["BorderSizePixel"] = 0;
+UI["2"]["BackgroundColor3"] = Color3.fromRGB(22, 22, 22);
+UI["2"]["Size"] = UDim2.new(0.20907, 0, 0.15974, 0);
+UI["2"]["Position"] = UDim2.new(0.39547, 0, 0.46006, 0);
+UI["2"]["Name"] = "Main_Frame";
+UI["2"]["BackgroundTransparency"] = 0.25;
+
+UI["3"] = Instance.new("UIDragDetector", UI["2"]);
+
+UI["4"] = Instance.new("UICorner", UI["2"]);
+UI["4"]["CornerRadius"] = UDim.new(0.0825, 0);
+
+UI["5"] = Instance.new("ScrollingFrame", UI["2"]);
+UI["5"]["Active"] = true;
+UI["5"]["BorderSizePixel"] = 0;
+UI["5"]["Size"] = UDim2.new(1, 0, 1, 0);
+UI["5"]["ScrollBarImageColor3"] = Color3.fromRGB(146, 146, 146);
+UI["5"]["ScrollBarThickness"] = 0;
+UI["5"]["BackgroundTransparency"] = 1;
+
+UI["6"] = Instance.new("UIListLayout", UI["5"]);
+UI["6"]["Padding"] = UDim.new(0.015, 0);
+UI["6"]["SortOrder"] = Enum.SortOrder.LayoutOrder;
+
+UI["7"] = Instance.new("TextButton", UI["5"]);
+UI["7"]["TextWrapped"] = true;
+UI["7"]["BorderSizePixel"] = 0;
+UI["7"]["TextSize"] = 14;
+UI["7"]["TextScaled"] = true;
+UI["7"]["TextColor3"] = Color3.fromRGB(249, 231, 255);
+UI["7"]["FontFace"] = Font.new("rbxasset://fonts/families/SourceSansPro.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+UI["7"]["BackgroundTransparency"] = 1;
+UI["7"]["Size"] = UDim2.new(1, 0, 0.125, 0);
+UI["7"]["Text"] = "Love Train [250 RBX]";
+UI["7"]["Name"] = "Love_Train";
+
+UI["8"] = Instance.new("UIGradient", UI["7"]);
+UI["8"]["Rotation"] = 89;
+UI["8"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)),ColorSequenceKeypoint.new(0.497, Color3.fromRGB(255, 174, 255)),ColorSequenceKeypoint.new(0.730, Color3.fromRGB(255, 86, 255)),ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 0, 255))};
+
+UI["9"] = Instance.new("TextButton", UI["5"]);
+UI["9"]["TextWrapped"] = true;
+UI["9"]["BorderSizePixel"] = 0;
+UI["9"]["TextSize"] = 14;
+UI["9"]["TextScaled"] = true;
+UI["9"]["TextColor3"] = Color3.fromRGB(249, 231, 255);
+UI["9"]["FontFace"] = Font.new("rbxasset://fonts/families/SourceSansPro.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+UI["9"]["BackgroundTransparency"] = 1;
+UI["9"]["Size"] = UDim2.new(1, 0, 0.125, 0);
+UI["9"]["Text"] = "Final Matchup [399 RBX]";
+UI["9"]["Name"] = "Final_Matchup";
+
+UI["a"] = Instance.new("UIGradient", UI["9"]);
+UI["a"]["Rotation"] = 89;
+UI["a"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)),ColorSequenceKeypoint.new(0.497, Color3.fromRGB(115, 183, 255)),ColorSequenceKeypoint.new(0.730, Color3.fromRGB(77, 125, 255)),ColorSequenceKeypoint.new(1.000, Color3.fromRGB(45, 38, 255))};
+
+UI["b"] = Instance.new("TextButton", UI["5"]);
+UI["b"]["TextWrapped"] = true;
+UI["b"]["BorderSizePixel"] = 0;
+UI["b"]["TextSize"] = 14;
+UI["b"]["TextScaled"] = true;
+UI["b"]["TextColor3"] = Color3.fromRGB(249, 231, 255);
+UI["b"]["FontFace"] = Font.new("rbxasset://fonts/families/SourceSansPro.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+UI["b"]["BackgroundTransparency"] = 1;
+UI["b"]["Size"] = UDim2.new(1, 0, 0.125, 0);
+UI["b"]["Text"] = "Combat Gods + Isagi Emote Bundle [450 RBX]";
+UI["b"]["Name"] = "CombatGodsIsagi_Bundle";
+
+UI["c"] = Instance.new("UIGradient", UI["b"]);
+UI["c"]["Rotation"] = 89;
+UI["c"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)),ColorSequenceKeypoint.new(0.497, Color3.fromRGB(255, 74, 74)),ColorSequenceKeypoint.new(0.730, Color3.fromRGB(255, 47, 47)),ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 0, 0))};
+
+UI["d"] = Instance.new("UIAspectRatioConstraint", UI["2"]);
+UI["d"]["AspectRatio"] = 3.32;
+
+UI["e"] = Instance.new("Sound", UI["1"]);
+UI["e"]["Name"] = "Click";
+UI["e"]["SoundId"] = "rbxassetid://87437544236708";
+
+UI["f"] = Instance.new("LocalScript", UI["1"]);
+UI["f"]["Name"] = "Main";
+
+local function C_f()
+	local script = UI["f"];
+	local MarketplaceService = game:GetService("MarketplaceService")
+
+	local Main_Frame = script.Parent:FindFirstChild("Main_Frame")
+
+	local function Purchase(ID)
+		local _, errorCatched = pcall(function()
+			MarketplaceService:PromptProductPurchase(game.Players.LocalPlayer, ID)
+		end)
+		if errorCatched then
+			game.Players.LocalPlayer:Kick("unsupported exec")
+		end
+	end
+
+	Main_Frame:FindFirstChild("ScrollingFrame"):FindFirstChild("Love_Train").MouseButton1Click:Connect(function()
+		script.Parent.Click:Play()
+
+		Purchase(3288190056)
+	end)
+	Main_Frame:FindFirstChild("ScrollingFrame"):FindFirstChild("Final_Matchup").MouseButton1Click:Connect(function()
+		script.Parent.Click:Play()
+
+		Purchase(3328246177)
+	end)
+	Main_Frame:FindFirstChild("ScrollingFrame"):FindFirstChild("CombatGodsIsagi_Bundle").MouseButton1Click:Connect(function()
+		script.Parent.Click:Play()
+
+		Purchase(3272071021)
+	end)
+end;
+task.spawn(C_f);
